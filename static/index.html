@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWDS Inbox Assistant | AI Workplace Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="dashboard-container">
+        <header class="glass-header">
+            <div class="brand">
+                <h1>AWDS Assistant</h1>
+                <span class="sub-brand">Inbox Triage & Task Management System</span>
+            </div>
+            <div class="controls">
+                <select id="mode-selector" class="glass-select">
+                    <option value="easy">Easy — Inbox Triage</option>
+                    <option value="medium">Medium — Action Extraction</option>
+                    <option value="hard">Hard — Overload Crisis</option>
+                </select>
+                <button id="reset-btn" class="glass-btn primary">Reset Session</button>
+            </div>
+        </header>
+
+        <section class="overview-grid">
+            <div class="stat-card glass-panel">
+                <label>Shift Time Remaining</label>
+                <div class="progress-container">
+                    <div id="time-bar" class="progress-bar info" style="width: 0%"></div>
+                </div>
+                <span id="time-text">0 / 0</span>
+            </div>
+            <div class="stat-card glass-panel">
+                <label>Operational Budget</label>
+                <div class="progress-container">
+                    <div id="budget-bar" class="progress-bar success" style="width: 0%"></div>
+                </div>
+                <span id="budget-text">$0 / $0</span>
+            </div>
+            <div class="stat-card glass-panel">
+                <label>Utility Score</label>
+                <span id="reward-text" class="stat-value bold">0.000</span>
+            </div>
+            <div class="stat-card glass-panel">
+                <label>Current Status</label>
+                <span id="last-action-text" class="stat-value small">Ready</span>
+            </div>
+        </section>
+
+        <div class="main-grid split">
+            <!-- Inbox Section -->
+            <section class="inbox-section glass-panel">
+                <div class="panel-header">
+                    <h2>Primary Inbox</h2>
+                    <span id="inbox-count" class="badge">0 Messages</span>
+                </div>
+                <div class="table-scroll">
+                    <table id="inbox-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Sender</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inbox-body">
+                            <!-- Emails will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Task Board Section -->
+            <section class="tasks-section glass-panel">
+                <div class="panel-header">
+                    <h2>Actionable Tasks</h2>
+                    <span id="task-count" class="badge">0 Tasks</span>
+                </div>
+                <div class="table-scroll">
+                    <table id="tasks-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-body">
+                            <!-- Tasks will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <section class="log-section glass-panel">
+            <div class="panel-header">
+                <h2>Assistant Decision Log</h2>
+            </div>
+            <div id="action-log" class="log-container">
+                <!-- Logs will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Triage/Extraction -->
+    <div id="action-modal" class="overlay hidden">
+        <div class="glass-panel modal action-modal-content">
+            <h2 id="modal-title">Handle Email</h2>
+            <div class="form-group" id="triage-fields">
+                <label>Category</label>
+                <select id="email-category" class="glass-select full">
+                    <option value="bug">Bug</option>
+                    <option value="feature">Feature</option>
+                    <option value="fyi">FYI</option>
+                    <option value="spam">Spam</option>
+                    <option value="meeting">Meeting</option>
+                </select>
+                <label>Priority</label>
+                <select id="email-priority" class="glass-select full">
+                    <option value="1">1 - Critical</option>
+                    <option value="2">2 - High</option>
+                    <option value="3">3 - Normal</option>
+                </select>
+            </div>
+            <div class="form-group hidden" id="extraction-fields">
+                <label>Task Description</label>
+                <input type="text" id="task-desc" class="glass-input" placeholder="e.g. Schedule meeting">
+                <label>Deadline (Step)</label>
+                <input type="number" id="task-deadline" class="glass-input" value="10">
+            </div>
+            <div class="modal-footer">
+                <button id="modal-submit-btn" class="glass-btn primary">Process</button>
+                <button id="modal-close-btn" class="glass-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Grade Modal -->
+    <div id="overlay" class="overlay hidden">
+        <div class="glass-panel modal">
+            <h2>Shift Complete</h2>
+            <div class="grade-report">
+                <div class="grade-score" id="final-score">-</div>
+                <p id="grade-reason">-</p>
+            </div>
+            <button id="modal-reset-btn" class="glass-btn primary">Start New Shift</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

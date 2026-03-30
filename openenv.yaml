@@ -1,0 +1,35 @@
+schema_version: 1.0.0
+metadata:
+  name: "Agent-Inbox"
+  version: "1.0.0"
+  description: "A real-world task environment for evaluating AI agents on professional email management and scheduling."
+  author: "Antigravity Team"
+  license: "MIT"
+  difficulty: ["Junior", "Mid", "Senior"]
+  type: "Simulation"
+  tags: ["openenv", "workplace", "assistant", "scheduling"]
+
+interface:
+  pydantic_models:
+    observation: "models.Observation"
+    action: "models.Action"
+    reward: "float"
+
+scenarios:
+  easy:
+    description: "Triage 5 simple emails into categories (Bug, Feature, etc.)"
+    difficulty: "Junior"
+  medium:
+    description: "Extract actionable tasks and deadlines from 3 complex email threads."
+    difficulty: "Mid"
+  hard:
+    description: "Manage a crisis inbox with 10+ competing high-priority emails."
+    difficulty: "Senior"
+
+environment:
+  entry_point: "api:app"
+  host: "0.0.0.0"
+  port: 7860
+  resource_limits:
+    vcpu: 2
+    memory: "8GB"
